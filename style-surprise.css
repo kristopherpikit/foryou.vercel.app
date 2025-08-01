@@ -1,0 +1,132 @@
+/* Import a simple, elegant font */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #ffffff; /* Clean white background */
+    overflow: hidden;
+}
+
+.flower-container {
+    position: relative;
+    width: 400px;
+    height: 500px;
+}
+
+/* --- Stem and Leaves to match image --- */
+.stem {
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 12px; height: 100%;
+    background: #6a994e;
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: bottom;
+    animation: grow-stem 1.5s ease-out 0.5s forwards;
+}
+@keyframes grow-stem { to { transform: translateX(-50%) scaleY(1); } }
+
+.leaf {
+    position: absolute;
+    bottom: 120px;
+    width: 100px; height: 80px;
+    background-color: #6a994e;
+    /* Custom clip-path to create the heart-like leaf shape */
+    clip-path: polygon(50% 100%, 0 45%, 20% 0, 50% 20%, 80% 0, 100% 45%);
+    transform: scale(0);
+    animation: grow-leaf 1s ease-out forwards;
+}
+.leaf-1 { left: 50%; transform-origin: bottom right; animation-delay: 1.5s; transform: scale(0) rotate(10deg); animation-name: grow-leaf-1; }
+.leaf-2 { right: 50%; transform-origin: bottom left; animation-delay: 1.7s; transform: scale(0) rotate(-10deg); animation-name: grow-leaf-2; }
+@keyframes grow-leaf-1 { to { transform: scale(1) rotate(10deg); } }
+@keyframes grow-leaf-2 { to { transform: scale(1) rotate(-10deg); } }
+
+/* --- Flower Head and Center --- */
+.flower-head {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 250px; height: 250px;
+}
+.flower-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 80px; height: 80px;
+    background-color: #382d22; /* Inner dark circle */
+    border: 10px solid #5a4a3a; /* Outer lighter ring */
+    border-radius: 50%;
+    z-index: 20;
+    animation: pop-in 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 2s forwards;
+}
+@keyframes pop-in { to { transform: translate(-50%, -50%) scale(1); } }
+
+/* --- Petal Styling to match image --- */
+.petal-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+.petal {
+    position: absolute;
+    top: 50%; left: 50%;
+    margin: -125px 0 0 -30px; /* Half of height/width */
+    width: 60px; height: 125px;
+    transform-origin: bottom center;
+    transform: rotate(var(--r, 0deg)) scaleY(0);
+    /* Custom clip-path for the wide, rounded petal shape */
+    clip-path: polygon(50% 100%, 0 50%, 15% 10%, 50% 0, 85% 10%, 100% 50%);
+    animation: bloom 1s ease-out forwards;
+}
+@keyframes bloom { to { transform: rotate(var(--r, 0deg)) scaleY(1); } }
+
+/* Back layer is darker orange-yellow */
+#back-petals { transform: rotate(15deg); }
+#back-petals .petal { background: #fca311; z-index: 1; }
+/* Front layer is bright yellow */
+#front-petals { z-index: 2; }
+#front-petals .petal { background: #ffc300; }
+
+/* ONE-BY-ONE Animation Delays */
+.petal:nth-child(1)  { --r: 0deg;   animation-delay: 2.5s; }
+.petal:nth-child(2)  { --r: 30deg;  animation-delay: 2.6s; }
+.petal:nth-child(3)  { --r: 60deg;  animation-delay: 2.7s; }
+.petal:nth-child(4)  { --r: 90deg;  animation-delay: 2.8s; }
+.petal:nth-child(5)  { --r: 120deg; animation-delay: 2.9s; }
+.petal:nth-child(6)  { --r: 150deg; animation-delay: 3.0s; }
+.petal:nth-child(7)  { --r: 180deg; animation-delay: 3.1s; }
+.petal:nth-child(8)  { --r: 210deg; animation-delay: 3.2s; }
+.petal:nth-child(9)  { --r: 240deg; animation-delay: 3.3s; }
+.petal:nth-child(10) { --r: 270deg; animation-delay: 3.4s; }
+.petal:nth-child(11) { --r: 300deg; animation-delay: 3.5s; }
+.petal:nth-child(12) { --r: 330deg; animation-delay: 3.6s; }
+
+#front-petals .petal:nth-child(1)  { --r: 0deg;   animation-delay: 2.55s; }
+#front-petals .petal:nth-child(2)  { --r: 30deg;  animation-delay: 2.65s; }
+#front-petals .petal:nth-child(3)  { --r: 60deg;  animation-delay: 2.75s; }
+#front-petals .petal:nth-child(4)  { --r: 90deg;  animation-delay: 2.85s; }
+#front-petals .petal:nth-child(5)  { --r: 120deg; animation-delay: 2.95s; }
+#front-petals .petal:nth-child(6)  { --r: 150deg; animation-delay: 3.05s; }
+#front-petals .petal:nth-child(7)  { --r: 180deg; animation-delay: 3.15s; }
+#front-petals .petal:nth-child(8)  { --r: 210deg; animation-delay: 3.25s; }
+#front-petals .petal:nth-child(9)  { --r: 240deg; animation-delay: 3.35s; }
+#front-petals .petal:nth-child(10) { --r: 270deg; animation-delay: 3.45s; }
+#front-petals .petal:nth-child(11) { --r: 300deg; animation-delay: 3.55s; }
+#front-petals .petal:nth-child(12) { --r: 330deg; animation-delay: 3.65s; }
+
+/* --- Final Message --- */
+.final-message {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 2.5rem;
+    color: #4A7A4C;
+    position: absolute;
+    bottom: 10%;
+    opacity: 0;
+    animation: fade-in-text 2s ease 4.8s forwards;
+}
+@keyframes fade-in-text { to { opacity: 1; } }

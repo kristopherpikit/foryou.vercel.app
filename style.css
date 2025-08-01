@@ -1,0 +1,189 @@
+/* Import cute fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+/* ... (All the previous styles for body, envelope, modal, etc. remain the same) ... */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #fce4ec;
+    font-family: 'Merriweather', serif;
+}
+.envelope-wrapper {
+    position: relative;
+    text-align: center;
+}
+.envelope {
+    position: relative;
+    width: 500px;
+    height: 320px;
+    background-color: #ffebee;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 170px;
+    background-color: #f8bbd0;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    z-index: 2;
+}
+.heart-seal {
+    position: absolute;
+    top: 145px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 60px;
+    height: 60px;
+    background-color: #e91e63;
+    z-index: 3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.heart-seal:hover {
+    transform: translateX(-50%) rotate(45deg) scale(1.1);
+}
+.heart-seal::before, .heart-seal::after {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    background-color: inherit;
+    border-radius: 50%;
+}
+.heart-seal::before { top: -30px; left: 0; }
+.heart-seal::after { top: 0; left: -30px; }
+.instruction-text {
+    margin-top: 20px;
+    font-family: 'Pacifico', cursive;
+    color: #c2185b;
+    font-size: 1.2rem;
+}
+.letter-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.5s, opacity 0.5s ease;
+}
+.letter-popup {
+    position: relative;
+    background: #fffde7;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    width: 90%;
+    max-width: 600px;
+    transform: scale(0.8);
+    transition: transform 0.5s ease;
+}
+.letter-modal.show {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.5s ease;
+}
+.letter-modal.show .letter-popup {
+    transform: scale(1);
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+.close-btn:hover { color: #333; }
+.letter-popup .text {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+.text strong {
+    color: #c2185b;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+}
+.text p {
+    color: #333;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    margin: 20px 0;
+}
+.text .heart-sign {
+    text-align: right;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    color: #c2185b;
+}
+
+/* --- NEW and IMPROVED SURPRISE BUTTON STYLES --- */
+.surprise-button-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.heart-button {
+    position: relative;
+    display: inline-block; /* Changed to inline-block */
+    width: 65px;
+    height: 65px;
+    background-color: #ff4081;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.heart-button:hover {
+    transform: rotate(45deg) scale(1.1);
+    background-color: #f50057;
+}
+
+/* These create the two lobes of the heart */
+.heart-button::before,
+.heart-button::after {
+    content: '';
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background-color: inherit;
+    border-radius: 50%;
+}
+.heart-button::before {
+    top: -40px;
+    left: 0;
+}
+.heart-button::after {
+    top: 0;
+    left: -40px;
+}
+
+/* This is the text inside the heart */
+.heart-button span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* This transforms the text to be centered and un-rotated */
+    transform: translate(-50%, -50%) rotate(-45deg);
+    color: white;
+    font-family: 'Pacifico', cursive;
+    font-size: 1rem;
+    z-index: 1; /* Ensures text is on top of the heart shapes */
+    white-space: nowrap; /* Prevents text from wrapping */
+}
